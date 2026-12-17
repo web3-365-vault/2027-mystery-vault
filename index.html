@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google" content="notranslate" />
+  <title>WEB3-365 Vault™ | 2027 Genesis New Year Mystery Vault (1/1)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body {
+      background: radial-gradient(circle at top, #1f1a10 0%, #070709 100%);
+      color: #f4f4f5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      position: relative;
+      overflow-x: hidden;
+    }
+    /* Hafif Altin Isilti Efekti */
+    .ambient-glow {
+      position: fixed;
+      top: -120px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 500px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(250, 204, 21, 0.14) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .brand-header {
+      position: relative;
+      z-index: 1;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: #d4af37;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .vault-card {
+      position: relative;
+      z-index: 1;
+      background: rgba(18, 18, 22, 0.94);
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      box-shadow: 0 0 50px rgba(212, 175, 55, 0.14), inset 0 0 20px rgba(212, 175, 55, 0.04);
+      border-radius: 22px;
+      max-width: 550px;
+      width: 100%;
+      padding: 40px 30px;
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(212, 175, 55, 0.12);
+      color: #facc15;
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: 27px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 12px;
+      letter-spacing: 0.3px;
+    }
+    .subtitle {
+      font-size: 14px;
+      color: #a1a1aa;
+      line-height: 1.65;
+      margin-bottom: 26px;
+    }
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .time-box {
+      background: #0d0d10;
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      border-radius: 12px;
+      padding: 15px 8px;
+    }
+    .time-box span {
+      display: block;
+      font-size: 28px;
+      font-weight: 700;
+      color: #facc15;
+    }
+    .time-box small {
+      font-size: 10px;
+      color: #71717a;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+    }
+    .vault-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #71717a;
+      border-top: 1px solid #27272a;
+      border-bottom: 1px solid #27272a;
+      padding: 10px 4px;
+      margin-bottom: 20px;
+      letter-spacing: 0.5px;
+    }
+    .vault-meta strong { color: #d4af37; font-weight: 600; }
+    .lock-status {
+      background: rgba(239, 68, 68, 0.09);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      color: #fca5a5;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+    .unlock-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    input[type="password"] {
+      width: 100%;
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px solid #3f3f46;
+      background: #09090b;
+      color: #fff;
+      font-size: 14px;
+      text-align: center;
+      letter-spacing: 2px;
+    }
+    input:disabled { opacity: 0.45; cursor: not-allowed; }
+    button {
+      padding: 14px;
+      border-radius: 10px;
+      border: none;
+      background: linear-gradient(135deg, #eab308, #b45309);
+      color: #09090b;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    button:hover:not(:disabled) { transform: translateY(-2px); }
+    .error-msg { color: #f87171; font-size: 13px; margin-top: 8px; display: none; }
+    .reward-box {
+      display: none;
+      margin-top: 20px;
+      padding: 24px;
+      background: rgba(250, 204, 21, 0.08);
+      border: 1px solid rgba(250, 204, 21, 0.5);
+      border-radius: 14px;
+      animation: fadeIn 0.8s ease forwards;
+    }
+    .reward-box h2 { color: #facc15; font-size: 20px; margin-bottom: 10px; }
+    .reward-box p { color: #e4e4e7; font-size: 14px; line-height: 1.6; margin-bottom: 16px; }
+    .download-btn {
+      display: inline-block;
+      text-decoration: none;
+      background: #facc15;
+      color: #09090b;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    footer {
+      position: relative;
+      z-index: 1;
+      max-width: 550px;
+      margin-top: 24px;
+      text-align: center;
+      font-size: 11px;
+      color: #52525b;
+      line-height: 1.5;
+    }
+    @keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+  </style>
+</head>
+<body>
+
+  <div class="ambient-glow"></div>
+  <div class="brand-header">WEB3-365 VAULT™</div>
+
+  <div class="vault-card">
+    <div class="badge">1 of 1 Unique Edition • Time-Locked</div>
+    <h1>2027 New Year Mystery Vault</h1>
+    <p class="subtitle">
+      This exclusive digital capsule is cryptographically sealed until the world welcomes <strong>2027</strong>. Nobody knows what lies inside—except its creator and the sole NFT holder who unlocks it.
+    </p>
+
+    <div class="countdown" id="countdown">
+      <div class="time-box"><span id="days">00</span><small>Days</small></div>
+      <div class="time-box"><span id="hours">00</span><small>Hours</small></div>
+      <div class="time-box"><span id="minutes">00</span><small>Minutes</small></div>
+      <div class="time-box"><span id="seconds">00</span><small>Seconds</small></div>
+    </div>
+
+    <div class="vault-meta">
+      <span>STATUS: <strong>SEALED</strong></span>
+      <span>EDITION: <strong>1 / 1 GENESIS</strong></span>
+      <span>NETWORK: <strong>POLYGON</strong></span>
+    </div>
+
+    <div class="lock-status" id="lockStatus">
+      🔒 Time-Lock Active: Unlocks automatically on January 1, 2027 (00:00 UTC)
+    </div>
+
+    <div class="unlock-form" id="unlockForm">
+      <input type="password" id="secretKey" placeholder="ENTER HOLDER ACCESS KEY" disabled />
+      <button id="unlockBtn" onclick="checkKey()" disabled>Unlock 2027 Surprise</button>
+      <div class="error-msg" id="errorMsg">Invalid Access Key. Check your NFT Unlockable Content.</div>
+    </div>
+
+    <div class="reward-box" id="rewardBox">
+      <h2>🎉 Happy New Year 2027!</h2>
+      <p>
+        Congratulations! You are the sole owner of this 1/1 Genesis New Year Capsule. Your personalized 2027 Digital Keepsake & Exclusive VIP Package is now unlocked.
+      </p>
+      <a href="#" target="_blank" class="download-btn">Access Your Exclusive 1/1 Gift</a>
+    </div>
+  </div>
+
+  <footer>
+    <strong>© 2026–2027 WEB3-365 Vault™. All Rights Reserved.</strong><br />
+    Operated by AY OIL INTERNATIONAL LTD (UK Reg. No. 16922797). The WEB3-365 Vault™ brand, time-locked vault mechanism, user interface, source code, and digital concept are protected under international copyright and intellectual property laws. Unauthorized reproduction, cloning, or commercial exploitation is strictly prohibited.
+  </footer>
+
+  <script>
+    const targetDate = new Date("2027-01-01T00:00:00Z").getTime();
+    const VALID_KEY = "NY2027-GENESIS-1OF1";
+
+    const timer = setInterval(() => {
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+
+      if (distance <= 0) {
+        clearInterval(timer);
+        document.getElementById("days").innerText = "00";
+        document.getElementById("hours").innerText = "00";
+        document.getElementById("minutes").innerText = "00";
+        document.getElementById("seconds").innerText = "00";
+
+        const statusEl = document.getElementById("lockStatus");
+        statusEl.style.background = "rgba(34, 197, 94, 0.15)";
+        statusEl.style.borderColor = "rgba(34, 197, 94, 0.4)";
+        statusEl.style.color = "#86efac";
+        statusEl.innerText = "🔓 2027 Has Arrived! Enter your NFT Holder Key below.";
+
+        document.getElementById("secretKey").disabled = false;
+        document.getElementById("unlockBtn").disabled = false;
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById("days").innerText = String(days).padStart(2, "0");
+      document.getElementById("hours").innerText = String(hours).padStart(2, "0");
+      document.getElementById("minutes").innerText = String(minutes).padStart(2, "0");
+      document.getElementById("seconds").innerText = String(seconds).padStart(2, "0");
+    }, 1000);
+
+    function checkKey() {
+      const input = document.getElementById("secretKey").value.trim();
+      const errorMsg = document.getElementById("errorMsg");
+
+      if (input === VALID_KEY) {
+        errorMsg.style.display = "none";
+        document.getElementById("unlockForm").style.display = "none";
+        document.getElementById("lockStatus").style.display = "none";
+        document.getElementById("rewardBox").style.display = "block";
+      } else {
+        errorMsg.style.display = "block";
+      }
+    }
+  </script>
+</body>
+</html>
